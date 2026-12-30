@@ -23,10 +23,10 @@ A mobile-first Astro 5 project for an independent moving quote and matching desk
 4. Run `npm run dev` and open the local URL shown in the terminal.
 5. Run `npm run build` before deployment.
 
-## Vercel deployment
+## Netlify deployment
 1. Push this folder to a Git repository.
-2. Import the repository in Vercel. Framework preset: Astro; build command: `npm run build`; output: default.
-3. Add the environment variables from `.env.example` in Vercel Project Settings → Environment Variables.
+2. Import the repository in Netlify. Build command: `npm run build`; publish directory: `dist` (set in `netlify.toml`).
+3. Add the environment variables from `.env.example` in Netlify Site configuration → Environment variables.
 4. Set `SITE_URL` to the real production domain and redeploy.
 
 ## Required environment variables
@@ -38,7 +38,7 @@ A mobile-first Astro 5 project for an independent moving quote and matching desk
 The quote endpoint deliberately returns 503 until the webhook and secret are configured. No credentials or WhatsApp number are hardcoded in source.
 
 ## Google Sheets webhook
-Deploy a Google Apps Script web app that validates the `X-Webhook-Secret` request header and appends the JSON fields to a sheet with the 16 columns described in the developer brief. The webhook must be accessible to Vercel and must not expose the secret in client-side code. Test with dummy data before production.
+Deploy a Google Apps Script web app that validates the `X-Webhook-Secret` request header and appends the JSON fields to a sheet with the 16 columns described in the developer brief. The webhook must be accessible to Netlify and must not expose the secret in client-side code. Test with dummy data before production.
 
 ## Dataset editing
 - `src/data/areas.ts`: 18 Nairobi estates and 7 major towns.
