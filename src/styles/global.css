@@ -4,3 +4,14 @@
 @media print{.site-header,.site-footer,.mobile-sticky,.page-hero,.checklist-controls button,.checklist-tool>.button,.form-note{display:none!important}.section-wrap{padding:0}.task-list{grid-template-columns:1fr 1fr}.task-list section{break-inside:avoid}.task{color:#111}.task input{accent-color:#111}}
 
 .peak-banner{display:flex;align-items:center;justify-content:center;gap:15px;padding:9px 18px;background:#f0e3d4;color:var(--navy);font-size:10px}.peak-banner[hidden]{display:none}.peak-banner span{font:800 8px Manrope;letter-spacing:.14em;color:var(--terra)}.peak-banner a{font-weight:800;text-decoration:underline}@media(max-width:700px){.peak-banner{gap:8px;flex-wrap:wrap;font-size:9px}.peak-banner span{display:none}}
+
+.hero{display:flex;align-items:center;background:var(--ivory) url('/images/hero-bg.svg') right 3vw top 110px/42% auto no-repeat}
+.hero-copy{max-width:600px}
+.contact-bar{position:fixed;z-index:30;right:20px;bottom:20px;display:flex;gap:10px}
+.contact-bar a{padding:13px 20px;border-radius:10px;font-size:13px;font-weight:800;text-align:center;color:#fff;box-shadow:0 6px 18px #14264033}
+.contact-bar .call{background:var(--navy);border:1px solid #ffffff55}
+.contact-bar .chat{background:#12703f}
+.site-footer{padding-bottom:90px}
+@media(max-width:1100px){.hero{display:block;padding-bottom:46vw;background-position:center bottom;background-size:100% auto}}
+@media(max-width:700px){.contact-bar{left:0;right:0;bottom:0;padding:9px 12px calc(9px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--line)}.contact-bar a{flex:1;padding:12px 6px;font-size:12px;box-shadow:none}}
+@media print{.contact-bar{display:none}}

@@ -9,7 +9,7 @@ A mobile-first Astro 5 project for an independent moving quote and matching desk
 - Six practical Kenya moving guides, about/contact/quote-process/privacy/terms pages.
 - Client-side moving cost estimator and printable/shareable checklist.
 - Quote form with Kenyan mobile validation, consent and honeypot; server-side `/api/quote` endpoint.
-- Server-side `/api/wa` redirect so the WhatsApp number is not exposed in browser code.
+- Call and WhatsApp buttons; the number is set in `src/config.ts`.
 - `llms.txt`, `robots.txt`, canonical metadata and JSON-LD-ready page structure.
 
 ## Requirements
@@ -30,12 +30,11 @@ A mobile-first Astro 5 project for an independent moving quote and matching desk
 4. Set `SITE_URL` to the real production domain and redeploy.
 
 ## Required environment variables
-- `WHATSAPP_NUMBER`: international digits, e.g. `2547XXXXXXXX`. Only read by `/api/wa` on the server.
 - `GOOGLE_SHEETS_WEBHOOK`: deployed Google Apps Script web-app URL.
 - `GOOGLE_SHEETS_SECRET`: shared secret checked by your Apps Script endpoint.
 - `SITE_URL`: production origin.
 
-The quote endpoint deliberately returns 503 until the webhook and secret are configured. No credentials or WhatsApp number are hardcoded in source.
+The quote endpoint deliberately returns 503 until the webhook and secret are configured. No credentials are hardcoded in source.
 
 ## Google Sheets webhook
 Deploy a Google Apps Script web app that validates the `X-Webhook-Secret` request header and appends the JSON fields to a sheet with the 16 columns described in the developer brief. The webhook must be accessible to Netlify and must not expose the secret in client-side code. Test with dummy data before production.
@@ -51,7 +50,7 @@ Each dataset record is rendered by a shared route template. Add a record to exte
 ## Before production launch
 - Replace `example.com`, `hello@example.com`, and the provisional brand details in `src/config.ts`.
 - Verify all price bands, road distances, drive times, truck recommendations and local access notes with actual suppliers and route research. Current KSh values are indicative planning placeholders, not binding quotes.
-- Configure real WhatsApp and Google Sheets credentials.
+- Configure Google Sheets credentials.
 - Confirm legal data-controller identity, retention schedule, privacy contact and partner agreements.
 - Add authentic, licensed Kenyan moving photography. AI-generated imagery is intentionally not used. Document every asset in `IMAGES.md`.
 - Confirm which suppliers are actually vetted before making that claim in public-facing copy.

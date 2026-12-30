@@ -1,4 +1,6 @@
 export const site = {
+  phoneDisplay: '0706 855 633',
+  phoneIntl: '254706855633',
   brand: 'Nairobi Movers Desk',
   domain: 'https://example.com',
   email: 'hello@example.com',

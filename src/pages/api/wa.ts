@@ -1,2 +1,3 @@
+import {site} from '../../config';
 export const prerender=false;
-export async function GET({url,redirect}:any){const number=import.meta.env.WHATSAPP_NUMBER;if(!number)return new Response('WhatsApp contact is not configured yet.',{status:503});const message=url.searchParams.get('text')||'Hello, I would like help planning a move.';const clean=String(number).replace(/\D/g,'');return redirect(`https://wa.me/${clean}?text=${encodeURIComponent(message)}`,302);}
+export async function GET({url,redirect}:any){const message=url.searchParams.get('text')||'Hello, I would like help planning a move.';return redirect(`https://wa.me/${site.phoneIntl}?text=${encodeURIComponent(message)}`,302);}
