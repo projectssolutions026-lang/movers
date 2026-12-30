@@ -7,3 +7,4 @@ Before adding any file under `public/images/` or `src/assets/`, add its exact pa
 | Path | Source URL | Creator | Licence |
 |---|---|---|---|
 | public/images/hero-bg.svg | Original drawing made for this project | Claude | Project owner may use and edit |
+| public/images/logo.png | Supplied by the site owner (made with PosterMyWall) | Site owner | Confirm PosterMyWall licence terms |
