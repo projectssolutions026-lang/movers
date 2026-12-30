@@ -1,0 +1,5 @@
+---
+export const prerender = true;
+import Base from '../../layouts/Base.astro'; import {routes} from '../../data/routes';
+---
+<Base title="Kenya Moving Routes | Nairobi Movers Desk" description="Explore indicative moving route information for Nairobi and destinations across Kenya." path="/routes/"><div class="page-hero"><div class="section-kicker">MOVE BETWEEN CITIES & TOWNS</div><h1>One country.<br/><em>Many new addresses.</em></h1><div class="quick-answer"><b>ROUTE PLANNING</b><p>Explore indicative road distances, journey times and KSh planning bands. Confirm route timing, vehicle availability and final pricing with the supplying mover.</p></div></div><section class="section-wrap"><div class="guide-grid">{routes.map(r=><a class="guide-card" href={`/routes/${r.slug}/`}><span>{r.distanceKm} KM / APPROX.</span><h2>{r.fromName} to {r.toName}</h2><p>{r.quickAnswer}</p><b>View route guide ↗</b></a>)}</div></section></Base>

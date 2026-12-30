@@ -1,0 +1,5 @@
+---
+const {items=[]}=Astro.props;
+---
+<script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity": items.map((f:any)=>({"@type":"Question",name:f.q,acceptedAnswer:{"@type":"Answer",text:f.a}}))})}></script>
+<section class="faq"><div class="section-kicker">GOOD TO KNOW</div><h2>Frequently asked questions</h2>{items.map((f:any)=><details><summary>{f.q}</summary><p>{f.a}</p></details>)}</section>

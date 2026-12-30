@@ -1,0 +1,6 @@
+---
+export const prerender = true;
+import Base from '../../layouts/Base.astro'; import {guides} from '../../data/guides';
+export function getStaticPaths(){return guides.map(item=>({params:{slug:item.slug},props:{item}}));} const {item}=Astro.props;
+---
+<Base title={`${item.title} | Nairobi Movers Desk`} description={item.intro} path={`/guides/${item.slug}/`}><div class="page-hero"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/guides/">Guides</a> / {item.title}</div><div class="section-kicker">PRACTICAL KENYA MOVING GUIDE</div><h1>{item.title}</h1><div class="quick-answer"><b>IN BRIEF</b><p>{item.intro}</p></div></div><section class="section-wrap content-section"><h2>Work through these steps</h2><ol class="steps">{item.steps.map((s:string)=><li>{s}</li>)}</ol><div class="callout">Keep the key details—dates, access instructions, provider appointments and handover records—in one place so everyone involved can work from the same plan.</div><a class="button" href="/checklist/">Build your moving checklist ↗</a></section></Base>

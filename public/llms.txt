@@ -1,0 +1,18 @@
+# Nairobi Movers Desk
+
+Independent moving quote and matching desk for home, apartment and office relocations in Nairobi and across Kenya.
+
+## Core pages
+- /
+- /house-movers/
+- /office-movers/
+- /long-distance-movers/
+- /packing-and-storage/
+- /moving-cost-calculator/
+- /checklist/
+- /movers/ (Nairobi estates and major towns)
+- /routes/ (moving corridors)
+- /guides/ (practical Kenya moving guides)
+
+## Important information
+Prices, distances, vehicle suggestions and travel times are indicative planning information, not binding quotations. Nairobi Movers Desk is an independent quote and matching desk. Final surveys, binding prices, moving execution and goods-in-transit insurance are handled directly by the supplying mover. No online payments are collected in v1.

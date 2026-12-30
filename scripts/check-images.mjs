@@ -1,0 +1,2 @@
+import fs from 'node:fs';import path from 'node:path';
+const roots=['public/images','src/assets'];const manifest=fs.readFileSync('IMAGES.md','utf8');let missing=[];for(const root of roots){if(!fs.existsSync(root))continue;for(const file of fs.readdirSync(root,{recursive:true})){const full=path.join(root,file);if(fs.statSync(full).isFile()&&!manifest.includes(full.replaceAll('\\','/')))missing.push(full);}}if(missing.length){console.error('Image files missing from IMAGES.md:',missing.join(', '));process.exit(1);}console.log('Image manifest check passed.');

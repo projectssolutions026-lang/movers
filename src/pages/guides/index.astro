@@ -1,0 +1,5 @@
+---
+export const prerender = true;
+import Base from '../../layouts/Base.astro'; import {guides} from '../../data/guides';
+---
+<Base title="Kenya Moving Guides | Nairobi Movers Desk" description="Practical guides for moving home or office in Kenya." path="/guides/"><div class="page-hero"><div class="section-kicker">THE MOVING NOTEBOOK</div><h1>Good advice for<br/><em>moving day.</em></h1><div class="quick-answer"><b>GUIDES & CHECKLISTS</b><p>Useful steps for packing, utility transfers, office IT, storage and planning around Nairobi's month-end moving rush.</p></div></div><section class="section-wrap"><div class="guide-grid">{guides.map(g=><a class="guide-card" href={`/guides/${g.slug}/`}><span>FIELD NOTE / KENYA</span><h2>{g.title}</h2><p>{g.intro}</p><b>Read guide ↗</b></a>)}</div></section></Base>
