@@ -31,8 +31,9 @@ A mobile-first Astro 5 project for an independent moving quote and matching desk
 `SITE_URL`: the production domain (Netlify's own URL is used if unset).
 
 ## Dataset editing
+- `src/data/pricing.ts`: Nairobi price bands used by the calculator, estate and property pages.
 - `src/data/areas.ts`: 18 Nairobi estates and 7 major towns.
-- `src/data/routes.ts`: 10 high-intent corridors.
+- `src/data/routes.ts`: 10 corridors; also the intercity bands used by town pages and the calculator.
 - `src/data/properties.ts`: four property-size guides.
 - `src/data/guides.ts`: six editorial guides.
 
@@ -44,7 +45,7 @@ Each dataset record is rendered by a shared route template. Add a record to exte
 - Confirm legal data-controller identity, retention schedule, privacy contact and partner agreements.
 - Add authentic, licensed Kenyan moving photography. AI-generated imagery is intentionally not used. Document every asset in `IMAGES.md`.
 - Confirm which suppliers are actually vetted before making that claim in public-facing copy.
-- Test all quote flows, mobile layouts, structured data and deployment endpoints.
+- Test all quote flows, mobile layouts, and structured data.
 
 ## Important limitation
 The V1 site is built as a lead-generation and matching desk. It does not process payments, make bookings, provide live truck tracking or verify partner availability. The estimator is indicative and does not replace a mover survey or binding quote.
