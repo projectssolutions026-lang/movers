@@ -8,7 +8,7 @@ A mobile-first Astro 5 project for an independent moving quote and matching desk
 - 18 Nairobi estate pages, 7 major-town pages, 10 route pages and 4 property-size pages generated from structured TypeScript datasets.
 - Six practical Kenya moving guides, about/contact/quote-process/privacy/terms pages.
 - Client-side moving cost estimator and printable/shareable checklist.
-- Quote form with Kenyan mobile validation, consent and honeypot; server-side `/api/quote` endpoint.
+- Quote form that opens WhatsApp with the details filled in. No server, database or environment variables needed for requests.
 - Call and WhatsApp buttons; the number is set in `src/config.ts`.
 - `llms.txt`, `robots.txt`, canonical metadata and JSON-LD-ready page structure.
 
@@ -19,25 +19,16 @@ A mobile-first Astro 5 project for an independent moving quote and matching desk
 ## Local development (Windows PowerShell)
 1. Install Node.js LTS from https://nodejs.org/ and reopen PowerShell.
 2. In this folder run `npm install`.
-3. Copy `.env.example` to `.env` and fill in the server-side values.
-4. Run `npm run dev` and open the local URL shown in the terminal.
-5. Run `npm run build` before deployment.
+3. Run `npm run dev` and open the local URL shown in the terminal.
+4. Run `npm run build` before deployment.
 
 ## Netlify deployment
 1. Push this folder to a Git repository.
 2. Import the repository in Netlify. Build command: `npm run build`; publish directory: `dist` (set in `netlify.toml`).
-3. Add the environment variables from `.env.example` in Netlify Site configuration → Environment variables.
-4. Set `SITE_URL` to the real production domain and redeploy.
+3. Set `SITE_URL` to the real production domain and redeploy.
 
-## Required environment variables
-- `GOOGLE_SHEETS_WEBHOOK`: deployed Google Apps Script web-app URL.
-- `GOOGLE_SHEETS_SECRET`: shared secret checked by your Apps Script endpoint.
-- `SITE_URL`: production origin.
-
-The quote endpoint deliberately returns 503 until the webhook and secret are configured. No credentials are hardcoded in source.
-
-## Google Sheets webhook
-Deploy a Google Apps Script web app that validates the `X-Webhook-Secret` request header and appends the JSON fields to a sheet with the 16 columns described in the developer brief. The webhook must be accessible to Netlify and must not expose the secret in client-side code. Test with dummy data before production.
+## Settings
+`SITE_URL`: the production domain (Netlify's own URL is used if unset).
 
 ## Dataset editing
 - `src/data/areas.ts`: 18 Nairobi estates and 7 major towns.
@@ -48,9 +39,8 @@ Deploy a Google Apps Script web app that validates the `X-Webhook-Secret` reques
 Each dataset record is rendered by a shared route template. Add a record to extend the corresponding page family.
 
 ## Before production launch
-- Replace `example.com`, `hello@example.com`, and the provisional brand details in `src/config.ts`.
+- Set `SITE_URL` and confirm the brand details in `src/config.ts`.
 - Verify all price bands, road distances, drive times, truck recommendations and local access notes with actual suppliers and route research. Current KSh values are indicative planning placeholders, not binding quotes.
-- Configure Google Sheets credentials.
 - Confirm legal data-controller identity, retention schedule, privacy contact and partner agreements.
 - Add authentic, licensed Kenyan moving photography. AI-generated imagery is intentionally not used. Document every asset in `IMAGES.md`.
 - Confirm which suppliers are actually vetted before making that claim in public-facing copy.
@@ -59,5 +49,3 @@ Each dataset record is rendered by a shared route template. Add a record to exte
 ## Important limitation
 The V1 site is built as a lead-generation and matching desk. It does not process payments, make bookings, provide live truck tracking or verify partner availability. The estimator is indicative and does not replace a mover survey or binding quote.
 
-## Deployment and security notes
-The current `/api/quote` rate limiter is a lightweight in-memory guard. Serverless instances can restart or scale independently, so it is not a durable global rate limit. Before handling production traffic, replace or supplement it with a persistent shared limiter (for example, a Redis/KV-backed counter) and add monitoring. The endpoint remains protected by server-side validation, a honeypot and the webhook secret, but these do not replace durable abuse controls.
