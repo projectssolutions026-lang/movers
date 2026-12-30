@@ -13,7 +13,7 @@ A mobile-first Astro 5 project for an independent moving quote and matching desk
 - `llms.txt`, `robots.txt`, canonical metadata and JSON-LD-ready page structure.
 
 ## Requirements
-- Node.js 20.3+ (recommended LTS)
+- Node.js 22.x
 - npm
 
 ## Local development (Windows PowerShell)
